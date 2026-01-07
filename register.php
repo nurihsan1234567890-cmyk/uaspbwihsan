@@ -1,19 +1,38 @@
-<form action="../proses/proses_register.php" method="POST">
-    <input type="text" name="nama" placeholder="Nama" required>
-    <input type="email" name="email" placeholder="Email" required>
-    <input type="password" name="password" placeholder="Password" required>
-    <button type="submit">Daftar</button>
-</form>
 <?php
-require "../config/database.php";
+require 'koneksi.php'; // Langsung panggil, tanpa ../
 
-$nama = $_POST['nama'];
-$email = $_POST['email'];
-$password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+if (isset($_POST['register'])) {
+    $email = $_POST['email'];
+    $password = password_hash($_POST['password'], PASSWORD_DEFAULT); // Enkripsi password
 
-$sql = "INSERT INTO users (nama, email, password) VALUES (?,?,?)";
-$stmt = $conn->prepare($sql);
-$stmt->bind_param("sss", $nama, $email, $password);
-$stmt->execute();
+    // Cek email dulu
+    $cek = $conn->query("SELECT * FROM users WHERE email='$email'");
+    if ($cek->num_rows > 0) {
+        echo "<script>alert('Email sudah terdaftar!');</script>";
+    } else {
+        // Masukkan data (Prepared Statement)
+        $stmt = $conn->prepare("INSERT INTO users (email, password) VALUES (?, ?)");
+        $stmt->bind_param("ss", $email, $password);
+        
+        if ($stmt->execute()) {
+            echo "<script>alert('Registrasi berhasil! Silakan login.'); window.location='login.php';</script>";
+        } else {
+            echo "Error: " . $conn->error;
+        }
+    }
+}
+?>
 
-header("Location: ../auth/login.php");
+<!DOCTYPE html>
+<html>
+<head><title>Register</title></head>
+<body>
+    <h2>Daftar Akun</h2>
+    <form action="" method="POST">
+        <input type="email" name="email" placeholder="Email" required><br>
+        <input type="password" name="password" placeholder="Password" required><br>
+        <button type="submit" name="register">Daftar</button>
+    </form>
+    <a href="login.php">Sudah punya akun? Login</a>
+</body>
+</html>
