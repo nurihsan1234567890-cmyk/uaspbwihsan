@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FitEdu — Edukasi Fitness Sederhana</title>
+    <meta name="description" content="Belajar fitness dari nol: nutrisi, teknik gerak, dan program latihan." />
+    <style>
+        :root {
+            --bg: #0b1220;
+            --layer: #0f172a;
+            --card: #111827;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --brand: #22c55e;
+            --accent: #38bdf8;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+            color: var(--text);
+            background: linear-gradient(180deg, var(--bg), var(--layer) 30%);
+            line-height: 1.6
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: 0 auto
+        }
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 0;
+            backdrop-filter: saturate(180%) blur(10px);
+            background: rgba(15, 23, 42, .6);
+            border-bottom: 1px solid #1f2937;
+            z-index: 50
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px
+        }
+
+        .menu {
+            display: flex;
+            gap: 18px
+        }
+
+        .menu a {
+            padding: 8px 10px;
+            border-radius: 10px
+        }
+
+        .menu a:hover {
+            background: #172036
+        }
+
+        .btn {
+            background: var(--brand);
+            color: #0b1220;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            display: inline-block
+        }
+
+        .btn-outline {
+            border: 1px solid var(--brand);
+            color: var(--text);
+            padding: 10px 14px;
+            border-radius: 10px
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-size: 22px
+        }
+
+        @media (max-width: 760px) {
+            .menu {
+                display: none;
+                flex-direction: column;
+                padding: 12px 0
+            }
+
+            .menu.open {
+                display: flex
+            }
+
+            .mobile-toggle {
+                display: block
+            }
+        }
+
+        /* HERO */
+        .hero {
+            padding: 64px 0 32px;
+            text-align: center
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 6vw, 44px);
+            line-height: 1.1;
+            margin: 12px 0
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin-bottom: 22px
+        }
+
+        .hero .cta {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .badge {
+            font-size: 12px;
+            background: #172036;
+            color: var(--accent);
+            padding: 4px 8px;
+            border-radius: 999px;
+            display: inline-block
+        }
+
+        /* SECTIONS & LAYOUT */
+        .section {
+            padding: 48px 0
+        }
+
+        .section h2 {
+            font-size: clamp(22px, 4.5vw, 32px);
+            margin-bottom: 8px
+        }
+
+        .section p.lead {
+            color: var(--muted);
+            margin-top: 0
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px
+        }
+
+        .cards {
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            margin: 22px 0
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid #1f2937;
+            border-radius: 16px;
+            padding: 18px
+        }
+
+        .card h3 {
+            margin: 10px 0 6px
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 24px;
+            align-items: center
+        }
+
+        @media (max-width: 900px) {
+            .split {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .figure {
+            background: #0b1220;
+            border: 1px dashed #1f2937;
+            border-radius: 16px;
+            padding: 18px;
+            display: grid;
+            place-items: center;
+            aspect-ratio: 16/10
+        }
+
+        .figure svg {
+            width: 70%;
+            height: auto
+        }
+
+        .kpis {
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            text-align: center
+        }
+
+        .kpi {
+            background: #0b1220;
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 16px
+        }
+
+        .kpi strong {
+            font-size: 24px;
+            display: block
+        }
+
+        .testi {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px
+        }
+
+        .quote {
+            background: var(--card);
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 15px
+        }
+
+        .quote footer {
+            color: var(--muted);
+            margin-top: 8px
+        }
+
+        .faq details {
+            background: var(--card);
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 12px 16px
+        }
+
+        .faq summary {
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .faq details+details {
+            margin-top: 10px
+        }
+
+        /* FORM */
+        .form {
+            display: grid;
+            gap: 12px
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            background: #0b1220;
+            border: 1px solid #1f2937;
+            border-radius: 10px;
+            color: var(--text)
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid var(--accent);
+            border-color: transparent
+        }
+
+        footer {
+            padding: 26px 0;
+            border-top: 1px solid #1f2937;
+            color: #94a3b8;
+            font-size: 14px
+        }
+
+        small a {
+            text-decoration: underline
+        }
+
+        :target {
+            scroll-margin-top: 80px
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAV -->
+    <nav aria-label="Navigasi utama">
+        <div class="container nav-inner">
+            <a class="logo" href="#top" aria-label="FitEdu Home">
+                <!-- Logo SVG sederhana -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" />
+                </svg>
+                <span>FitEdu</span>
+                <span class="badge">beta</span>
+            </a>
+            <button class="mobile-toggle" aria-expanded="false" aria-controls="menu">☰</button>
+            <div id="menu" class="menu" role="menubar">
+                <a href="#manfaat" role="menuitem">Manfaat</a>
+                <a href="#materi" role="menuitem">Materi</a>
+                <a href="#faq" role="menuitem">FAQ</a>
+                <a href="#kontak" role="menuitem" class="btn">Gabung</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero container" id="top">
+        <p class="badge">Program Gratis • Pemula Friendly</p>
+        <h1>Edukasi Fitness dari Nol — <br>Ilmiah, Aman, dan Konsisten</h1>
+        <p>Belajar dasar fitness: nutrisi, teknik gerakan, dan program latihan 8‑minggu yang realistis. Cocok buat
+            mahasiswa, pekerja, atau siapa pun yang mau mulai.</p>
+        <div class="cta">
+            <a href="#materi" class="btn">Lihat Materi</a>
+            <a href="#kontak" class="btn-outline">Dapatkan Panduan PDF</a>
+        </div>
+    </header>
+
+    <!-- BENEFITS -->
+    <section class="section container" id="manfaat" aria-labelledby="manfaat-title">
+        <h2 id="manfaat-title">Kenapa FitEdu?</h2>
+        <p class="lead">Fokus pada habit, bukan hype. Semua modul dirancang simpel dan bisa dikerjakan di rumah.</p>
+        <div class="grid cards">
+            <article class="card">
+                <h3>Teknik Gerak</h3>
+                <p>Pelajari form push, pull, squat, hinge, dan carry pakai panduan visual & cue sederhana.</p>
+            </article>
+            <article class="card">
+                <h3>Nutrisi Tanpa Ribet</h3>
+                <p>Pakai prinsip 80/20, contoh menu mahasiswa, dan cara tracking basic kalori & protein.</p>
+            </article>
+            <article class="card">
+                <h3>Program 8 Minggu</h3>
+                <p>Template progresif 3x/minggu, bisa bodyweight atau dumbbell—mantap buat start.</p>
+            </article>
+            <article class="card">
+                <h3>Mindset & Recovery</h3>
+                <p>Sleep checklist, manajemen stres, dan cara evaluasi progres biar nggak overthinking.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- CURRICULUM -->
+    <section class="section container split" id="materi" aria-labelledby="materi-title">
+        <div>
+            <h2 id="materi-title">Struktur Materi</h2>
+            <p class="lead">Tiap bab ≤10 menit. Ada ringkasan + tugas kecil biar konsisten.</p>
+            <ul>
+                <li>Bab 1 — Prinsip Dasar (SAID, overload, recovery)</li>
+                <li>Bab 2 — Teknik Gerak 5 Pola</li>
+                <li>Bab 3 — Nutrisi untuk Pemula</li>
+                <li>Bab 4 — Program 8 Minggu (3x/minggu)</li>
+                <li>Bab 5 — Tracking & Evaluasi</li>
+                <li>Bonus — Latihan 10 Menit kalau Lagi Sibuk</li>
+            </ul>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+                <a class="btn" href="#faq">FAQ</a>
+                <a class="btn-outline" href="#kontak">Minta PDF</a>
+            </div>
+        </div>
+        <figure class="figure" aria-label="Ilustrasi latihan">
+            <!-- Ilustrasi SVG inline (biar tanpa aset eksternal) -->
+            <svg viewBox="0 0 200 140" role="img" aria-label="Ilustrasi orang mengangkat dumbbell">
+                <rect x="0" y="0" width="200" height="140" rx="14" fill="#0f172a" />
+                <circle cx="60" cy="60" r="22" stroke="#38bdf8" fill="none" stroke-width="3" />
+                <rect x="98" y="48" width="70" height="12" rx="6" stroke="#22c55e" fill="none" stroke-width="3" />
+                <rect x="92" y="52" width="6" height="4" fill="#22c55e" />
+                <rect x="168" y="52" width="6" height="4" fill="#22c55e" />
+                <path d="M50 90 Q60 78 70 90" stroke="#38bdf8" stroke-width="3" fill="none" />
+            </svg>
+        </figure>
+    </section>
+
+    <!-- KPIs / QUICK FACTS -->
+    <section class="section container">
+        <div class="grid kpis">
+            <div class="kpi"><strong>8&nbsp;Minggu</strong><span>program pemula</span></div>
+            <div class="kpi"><strong>3x/minggu</strong><span>durasi ≤ 45 menit</span></div>
+            <div class="kpi"><strong>80/20</strong><span>pola makan realistis</span></div>
+            <div class="kpi"><strong>0 alat</strong><span>opsi bodyweight</span></div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section container" aria-labelledby="testi-title">
+        <h2 id="testi-title">Kata Mereka</h2>
+        <div class="testi">
+            <blockquote class="quote">“Materinya to the point. Dalam 2 minggu, push‑up naik dari 5 ke 15.”<footer>—
+                    Raka, mahasiswa</footer>
+            </blockquote>
+            <blockquote class="quote">“Gampang diikuti walau sibuk. Aku suka checklist tidurnya.”<footer>— Sinta,
+                    pekerja shift</footer>
+            </blockquote>
+            <blockquote class="quote">“Programnya fleksibel: bisa bodyweight dulu, nanti lanjut dumbbell.”<footer>—
+                    Dimas, pemula</footer>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+            <summary>Butuh gym atau alat?</summary>
+            <p>Nggak wajib. Ada opsi full bodyweight. Kalau ada dumbbell lebih bagus, tapi bukan keharusan.</p>
+        </details>
+        <details>
+            <summary>Apa bisa buat cutting/bulking?</summary>
+            <p>Yes, prinsipnya sama: atur kalori dan protein. Modul nutrisi jelasin versi simpel yang bisa dieksekusi.
+            </p>
+        </details>
+        <details>
+            <summary>Apakah ada PDF panduan?</summary>
+            <p>Ada—isi form di bawah, kamu bakal dapat link unduhan.</p>
+        </details>
+    </section>
+
+    <!-- CONTACT / LEAD FORM -->
+    <section class="section container split" id="kontak" aria-labelledby="kontak-title">
+        <div>
+            <h2 id="kontak-title">Dapatkan Panduan PDF</h2>
+            <p class="lead">Isi form. Kami kirim link download ke email kamu.</p>
+            <form class="form" onsubmit="return handleSubmit(event)">
+                <label>Nama
+                    <input type="text" name="nama" placeholder="Nama kamu" required />
+                </label>
+                <label>Email
+                    <input type="email" name="email" placeholder="email@contoh.com" required />
+                </label>
+                <label>Tujuan (opsional)
+                    <textarea name="tujuan" rows="3"
+                        placeholder="Contoh: turun 5 kg, push-up 20x, tidur lebih teratur"></textarea>
+                </label>
+                <button class="btn" type="submit">Kirim</button>
+                <small id="status" role="status" aria-live="polite"></small>
+            </form>
+        </div>
+        <figure class="figure" aria-label="Mockup PDF">
+            <svg viewBox="0 0 200 140" role="img" aria-label="Mockup PDF panduan">
+                <rect x="24" y="16" width="120" height="108" rx="8" fill="#0f172a" stroke="#38bdf8" />
+                <rect x="32" y="28" width="104" height="8" rx="4" fill="#22c55e" />
+                <rect x="32" y="44" width="88" height="6" rx="3" fill="#1f2937" />
+                <rect x="32" y="56" width="88" height="6" rx="3" fill="#1f2937" />
+                <rect x="32" y="68" width="88" height="6" rx="3" fill="#1f2937" />
+                <rect x="152" y="24" width="32" height="92" rx="8" fill="#0f172a" stroke="#38bdf8" />
+                <circle cx="168" cy="60" r="10" fill="#22c55e" />
+            </svg>
+        </figure>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <small>© <span id="year"></span> FitEdu. Dibuat dengan HTML/CSS/JS vanilla. <a href="#top">Kembali ke
+                    atas</a></small>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle (sederhana)
+        const toggle = document.querySelector('.mobile-toggle');
+        const menu = document.getElementById('menu');
+        toggle?.addEventListener('click', () => {
+            const open = menu.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', String(open));
+        });
+
+        // Form handler DEMO (belum ada backend).
+        function handleSubmit(e) {
+            e.preventDefault();
+            const status = document.getElementById('status');
+            status.textContent = '✅ Terkirim (demo). Tambahkan backend nanti untuk email asli.';
+            e.target.reset();
+            return false;
+        }
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
